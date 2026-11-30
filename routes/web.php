@@ -64,3 +64,51 @@ Route::post('/sales/orders/{id}/delete', [App\Http\Controllers\SalesController::
 Route::get('/sales/deleted-orders', [App\Http\Controllers\SalesController::class, 'deletedOrders']);
 
 Route::post('/sales/orders/{id}/restore', [App\Http\Controllers\SalesController::class, 'restoreOrder']);
+
+Route::post('/warehouse/orders/{id}/start-preparation', [App\Http\Controllers\WarehouseController::class, 'startPreparation']);
+
+Route::post('/warehouse/orders/{id}/request-purchasing', [App\Http\Controllers\WarehouseController::class, 'requestPurchasing']);
+
+Route::get('/purchasing/request/{id}', [App\Http\Controllers\PurchasingController::class, 'createRequest']);
+
+Route::post('/purchasing/request/{id}/store', [App\Http\Controllers\PurchasingController::class, 'storeRequest']);
+
+Route::get(
+    '/purchasing/order/{id}/edit-status',
+    [App\Http\Controllers\PurchasingController::class, 'editStatus']
+);
+
+Route::post(
+    '/purchasing/order/{id}/update-status',
+    [App\Http\Controllers\PurchasingController::class, 'updateStatus']
+);
+
+Route::get(
+    '/warehouse/order/{id}/edit-status',
+    [App\Http\Controllers\WarehouseController::class, 'editStatus']
+);
+
+Route::post(
+    '/warehouse/order/{id}/update-status',
+    [App\Http\Controllers\WarehouseController::class, 'updateStatus']
+);
+
+Route::get(
+    '/route/order/{id}/edit-status',
+    [App\Http\Controllers\RouteController::class, 'editStatus']
+);
+
+Route::post(
+    '/route/order/{id}/update-status',
+    [App\Http\Controllers\RouteController::class, 'updateStatus']
+);
+
+Route::post(
+    '/route/order/{id}/delivered',
+    [App\Http\Controllers\RouteController::class, 'markDelivered']
+);
+
+Route::post(
+    '/route/order/{id}/update-status',
+    [App\Http\Controllers\RouteController::class, 'updateStatus']
+);

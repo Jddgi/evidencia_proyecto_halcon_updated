@@ -24,16 +24,9 @@
 
                 @csrf
 
-                <div class="mb-3">
+                <div class="alert alert-info">
 
-                    <label>Invoice Number</label>
-
-                    <input
-                        type="text"
-                        name="invoice"
-                        class="form-control"
-                        required
-                    >
+                    Invoice Number will be automatically generated.
 
                 </div>
 
@@ -52,7 +45,7 @@
 
                 <div class="mb-3">
 
-                    <label>Customer Number</label>
+                    <label>Customer Phone Number</label>
 
                     <input
                         type="text"
@@ -70,19 +63,6 @@
                     <input
                         type="text"
                         name="fiscal_information"
-                        class="form-control"
-                        required
-                    >
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label>Order Date</label>
-
-                    <input
-                        type="datetime-local"
-                        name="order_date"
                         class="form-control"
                         required
                     >
@@ -132,6 +112,12 @@
 
                     Status will be automatically assigned as:
                     <strong>Ordered</strong>
+
+                </div>
+
+                <div class="alert alert-info">
+
+                    Order date will be automatically assigned.
 
                 </div>
 

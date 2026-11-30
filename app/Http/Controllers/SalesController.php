@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 class SalesController extends Controller
 {
@@ -14,35 +15,48 @@ class SalesController extends Controller
     }
 
     public function storeOrder(Request $request)
-    {
-        Order::create([
+{
+    $lastOrder = Order::latest()->first();
 
-            'user_id' => Auth::id(),
+    if ($lastOrder && preg_match('/INV(\d+)/', $lastOrder->invoice, $matches)) {
 
-            'invoice' => $request->invoice,
+        $nextNumber = intval($matches[1]) + 1;
 
-            'customer_name' => $request->customer_name,
+    } else {
 
-            'customer_number' => $request->customer_number,
+        $nextNumber = 1;
 
-            'fiscal_information' => $request->fiscal_information,
-
-            'order_date' => $request->order_date,
-
-            'delivery_address' => $request->delivery_address,
-
-            'notes' => $request->notes,
-
-            'total' => $request->total,
-
-            'status' => 'Ordered'
-
-        ]);
-
-        return redirect('/sales/manage-orders')
-            ->with('success', 'Order created successfully.');
     }
 
+    $invoice = 'INV' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
+
+    Order::create([
+
+        'user_id' => Auth::id(),
+
+        'invoice' => $invoice,
+
+        'customer_name' => $request->customer_name,
+
+        'customer_number' => $request->customer_number,
+
+        'fiscal_information' => $request->fiscal_information,
+
+        'order_date' => Carbon::now(),
+
+        'delivery_address' => $request->delivery_address,
+
+        'notes' => $request->notes,
+
+        'total' => $request->total,
+
+        'status' => 'Ordered'
+
+    ]);
+
+    return redirect('/sales/manage-orders')
+        ->with('success', 'Order created successfully.');
+}
     public function manageOrders(Request $request)
     {
         $query = Order::query();
@@ -155,28 +169,17 @@ public function restoreOrder($id)
     return redirect('/sales/deleted-orders')
         ->with('success', 'Order restored successfully.');
 }
-
-
-    public function updateOrder(Request $request, $id)
+   public function updateOrder(Request $request, $id)
 {
     $order = Order::withTrashed()->findOrFail($id);
 
+    $order->update([
 
-        $order->update([
+        'notes' => $request->notes
 
-            'customer_name' => $request->customer_name,
+    ]);
 
-            'customer_number' => $request->customer_number,
-
-            'delivery_address' => $request->delivery_address,
-
-            'notes' => $request->notes,
-
-            'status' => $request->status
-
-        ]);
-
-        return redirect('/sales/manage-orders')
-            ->with('success', 'Order updated successfully.');
-    }
+    return redirect('/sales/manage-orders')
+        ->with('success', 'Order updated successfully.');
+}
 }

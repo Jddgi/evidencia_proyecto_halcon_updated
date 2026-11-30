@@ -8,7 +8,7 @@
 
         <div class="card-header">
 
-            Packaging
+            Status History
 
         </div>
 
@@ -25,9 +25,15 @@
                 <thead>
 
                     <tr>
+
                         <th>Invoice</th>
-                        <th>Total</th>
+
+                        <th>Customer</th>
+
                         <th>Status</th>
+
+                        <th>Last Updated</th>
+
                     </tr>
 
                 </thead>
@@ -36,15 +42,21 @@
 
                     @foreach($orders as $order)
 
-                        <tr>
+                    <tr>
 
-                            <td>{{ $order->invoice }}</td>
+                        <td>{{ $order->invoice }}</td>
 
-                            <td>${{ $order->total }}</td>
+                        <td>{{ $order->customer_name }}</td>
 
-                            <td>Pending Preparation</td>
+                        <td>{{ $order->status }}</td>
 
-                        </tr>
+                        <td>
+
+                            {{ $order->updated_at->format('d/m/Y H:i') }}
+
+                        </td>
+
+                    </tr>
 
                     @endforeach
 

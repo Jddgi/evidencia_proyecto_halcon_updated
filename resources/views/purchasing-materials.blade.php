@@ -8,7 +8,7 @@
 
         <div class="card-header">
 
-            Missing Materials
+            Order Status
 
         </div>
 
@@ -20,19 +20,31 @@
 
             </a>
 
+            @if(session('success'))
+
+                <div class="alert alert-success">
+
+                    {{ session('success') }}
+
+                </div>
+
+            @endif
+
             <table class="table table-bordered">
 
                 <thead>
 
                     <tr>
 
-                        <th>Order</th>
+                        <th>Invoice</th>
 
-                        <th>Material</th>
-
-                        <th>Quantity</th>
+                        <th>Customer</th>
 
                         <th>Status</th>
+
+                        <th>Order Date</th>
+
+                        <th>Action</th>
 
                     </tr>
 
@@ -42,40 +54,28 @@
 
                     @foreach($orders as $order)
 
-                        <tr>
+                    <tr>
 
-                            <td>{{ $order->invoice }}</td>
+                        <td>{{ $order->invoice }}</td>
 
-                            <td>
+                        <td>{{ $order->customer_name }}</td>
 
-                                @php
+                        <td>{{ $order->status }}</td>
 
-                                    $materials = [
-                                        'Industrial Cable',
-                                        'Fiber Connector',
-                                        'Router Kit',
-                                        'Network Switch'
-                                    ];
+                        <td>{{ $order->order_date }}</td>
 
-                                @endphp
+                        <td>
 
-                                {{ $materials[$order->id % 4] }}
+                            <a
+                                href="/purchasing/order/{{ $order->id }}/edit-status"
+                                class="btn btn-primary btn-sm"
+                            >
+                                Change
+                            </a>
 
-                            </td>
+                        </td>
 
-                            <td>
-
-                                {{ ($order->id * 10) % 75 + 10 }}
-
-                            </td>
-
-                            <td>
-
-                                Pending Purchase
-
-                            </td>
-
-                        </tr>
+                    </tr>
 
                     @endforeach
 

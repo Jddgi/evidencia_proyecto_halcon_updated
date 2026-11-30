@@ -129,13 +129,6 @@
                     View Employees
 
                 </a>
-
-                <a href="/track-order" class="btn btn-secondary">
-
-                    Order Tracking
-
-                </a>
-
             @endif
 
             @if(Auth::user()->role == 'Sales')
@@ -240,32 +233,7 @@
 
     <div class="row">
 
-        <div class="col-md-4">
-
-            <a
-                href="/purchasing/materials"
-                class="text-decoration-none"
-            >
-
-                <div class="card text-center border-warning">
-
-                    <div class="card-body">
-
-                        <h5>Missing Materials</h5>
-
-                        <p>
-                            Review materials required for customer orders.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <div class="col-md-4">
+        <div class="col-md-6">
 
             <a
                 href="/purchasing/requests"
@@ -290,7 +258,7 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-6">
 
             <a
                 href="/purchasing/suppliers"
@@ -304,7 +272,7 @@
                         <h5>Supplier Follow-Up</h5>
 
                         <p>
-                            Monitor supplier order status.
+                            Review orders and purchase request follow-up.
                         </p>
 
                     </div>
@@ -330,7 +298,7 @@
 
     <div class="row">
 
-        <div class="col-md-4">
+        <div class="col-md-6">
 
             <a
                 href="/warehouse/prepare"
@@ -341,11 +309,11 @@
 
                     <div class="card-body">
 
-                        <h5>Orders to Prepare</h5>
+                        <h5>Order Status</h5>
 
                         <p>
 
-                            Review pending customer orders.
+                            Review and update order status.
 
                         </p>
 
@@ -357,7 +325,7 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-6">
 
             <a
                 href="/warehouse/packaging"
@@ -368,11 +336,11 @@
 
                     <div class="card-body">
 
-                        <h5>Packaging</h5>
+                        <h5>Status History</h5>
 
                         <p>
 
-                            Prepare products for shipment.
+                            Review order status history and updates.
 
                         </p>
 
@@ -383,27 +351,6 @@
             </a>
 
         </div>
-
-        <div class="col-md-4">
-
-            <a
-                href="/warehouse/shipment"
-                class="text-decoration-none"
-            >
-
-                <div class="card text-center border-success">
-
-                    <div class="card-body">
-
-                        <h5>Ready for Shipment</h5>
-
-                        <p>
-
-                            Orders ready for delivery.
-
-                        </p>
-
-                    </div>
 
                 </div>
 
@@ -426,7 +373,7 @@
 
     <div class="row">
 
-        <div class="col-md-4">
+        <div class="col-md-12">
 
             <a
                 href="/route/deliveries"
@@ -437,7 +384,7 @@
 
                     <div class="card-body">
 
-                        <h5>Assigned Deliveries</h5>
+                        <h5>Move orders from In Process to In Route.</h5>
 
                         <p>
 
@@ -452,62 +399,6 @@
             </a>
 
         </div>
-
-        <div class="col-md-4">
-
-            <a
-                href="/route/evidence"
-                class="text-decoration-none"
-            >
-
-                <div class="card text-center border-warning">
-
-                    <div class="card-body">
-
-                        <h5>Delivery Evidence</h5>
-
-                        <p>
-
-                            Register delivery evidence.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <a
-                href="/route/completed"
-                class="text-decoration-none"
-            >
-
-                <div class="card text-center border-success">
-
-                    <div class="card-body">
-
-                        <h5>Completed Deliveries</h5>
-
-                        <p>
-
-                            View completed deliveries.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-    </div>
 
 @endif
         </div>

@@ -20,24 +20,109 @@
 
             </a>
 
+            @if(session('success'))
+
+                <div class="alert alert-success">
+
+                    {{ session('success') }}
+
+                </div>
+
+            @endif
+
             <table class="table table-bordered">
 
-                <tr>
-                    <th>Invoice</th>
-                    <th>Status</th>
-                </tr>
+                <thead>
 
-                @foreach($orders as $order)
+                    <tr>
 
-                <tr>
+                        <th>Invoice</th>
 
-                    <td>{{ $order->invoice }}</td>
+                        <th>Customer</th>
 
-                    <td>Ready For Delivery</td>
+                        <th>Status</th>
 
-                </tr>
+                        <th>Action</th>
 
-                @endforeach
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach($orders as $order)
+
+                    <tr>
+
+                        <td>{{ $order->invoice }}</td>
+
+                        <td>{{ $order->customer_name }}</td>
+
+                        <td>{{ $order->status }}</td>
+
+                        <td>
+
+                            @if($order->status == 'In Process')
+
+                                <form
+                                    method="POST"
+                                    action="/route/order/{{ $order->id }}/update-status"
+                                >
+
+                                    @csrf
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary btn-sm"
+                                    >
+                                        Move To In Route
+                                    </button>
+
+                                </form>
+
+                            @elseif($order->status == 'In Route')
+
+                                <form
+                                    method="POST"
+                                    action="/route/order/{{ $order->id }}/delivered"
+                                >
+
+                                    @csrf
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-success btn-sm"
+                                    >
+                                        Mark Delivered
+                                    </button>
+
+                                </form>
+
+                            @elseif($order->status == 'Delivered')
+
+                                <span class="badge bg-success">
+
+                                    Delivered
+
+                                </span>
+
+                            @else
+
+                                <span class="badge bg-danger">
+
+                                    Must be In Process
+
+                                </span>
+
+                            @endif
+
+                        </td>
+
+                    </tr>
+
+                    @endforeach
+
+                </tbody>
 
             </table>
 

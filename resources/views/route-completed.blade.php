@@ -20,24 +20,62 @@
 
             </a>
 
+            @if(session('success'))
+
+                <div class="alert alert-success">
+
+                    {{ session('success') }}
+
+                </div>
+
+            @endif
+
             <table class="table table-bordered">
 
-                <tr>
-                    <th>Invoice</th>
-                    <th>Status</th>
-                </tr>
+                <thead>
 
-                @foreach($orders as $order)
+                    <tr>
 
-                <tr>
+                        <th>Invoice</th>
 
-                    <td>{{ $order->invoice }}</td>
+                        <th>Customer</th>
 
-                    <td>Delivered</td>
+                        <th>Status</th>
 
-                </tr>
+                        <th>Action</th>
 
-                @endforeach
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach($orders as $order)
+
+                    <tr>
+
+                        <td>{{ $order->invoice }}</td>
+
+                        <td>{{ $order->customer_name }}</td>
+
+                        <td>{{ $order->status }}</td>
+
+                        <td>
+
+                            <a
+                                href="/route/order/{{ $order->id }}/completed-status"
+                                class="btn btn-success btn-sm"
+                            >
+                                Delivered
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    @endforeach
+
+                </tbody>
 
             </table>
 

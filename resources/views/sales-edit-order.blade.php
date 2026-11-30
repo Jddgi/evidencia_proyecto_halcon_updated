@@ -131,36 +131,16 @@
 
                 <div class="mb-3">
 
-                    <label>Status</label>
+    <label>Status</label>
 
-                    <select
-                        name="status"
-                        class="form-control"
-                    >
+    <input
+        type="text"
+        class="form-control locked-field"
+        value="{{ $order->status }}"
+        disabled
+    >
 
-                        <option value="Ordered"
-                            {{ $order->status == 'Ordered' ? 'selected' : '' }}>
-                            Ordered
-                        </option>
-
-                        <option value="In Process"
-                            {{ $order->status == 'In Process' ? 'selected' : '' }}>
-                            In Process
-                        </option>
-
-                        <option value="In Route"
-                            {{ $order->status == 'In Route' ? 'selected' : '' }}>
-                            In Route
-                        </option>
-
-                        <option value="Delivered"
-                            {{ $order->status == 'Delivered' ? 'selected' : '' }}>
-                            Delivered
-                        </option>
-
-                    </select>
-
-                </div>
+</div>
 
                 <button
                     type="submit"

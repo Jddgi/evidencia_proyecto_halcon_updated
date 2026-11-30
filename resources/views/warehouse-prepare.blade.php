@@ -8,7 +8,7 @@
 
         <div class="card-header">
 
-            Orders to Prepare
+            Order Status
 
         </div>
 
@@ -20,14 +20,32 @@
 
             </a>
 
+            @if(session('success'))
+
+                <div class="alert alert-success">
+
+                    {{ session('success') }}
+
+                </div>
+
+            @endif
+
             <table class="table table-bordered">
 
                 <thead>
 
                     <tr>
+
                         <th>Invoice</th>
-                        <th>Total</th>
+
+                        <th>Customer</th>
+
                         <th>Status</th>
+
+                        <th>Order Date</th>
+
+                        <th>Action</th>
+
                     </tr>
 
                 </thead>
@@ -36,15 +54,28 @@
 
                     @foreach($orders as $order)
 
-                        <tr>
+                    <tr>
 
-                            <td>{{ $order->invoice }}</td>
+                        <td>{{ $order->invoice }}</td>
 
-                            <td>${{ $order->total }}</td>
+                        <td>{{ $order->customer_name }}</td>
 
-                            <td>Pending Preparation</td>
+                        <td>{{ $order->status }}</td>
 
-                        </tr>
+                        <td>{{ $order->order_date }}</td>
+
+                        <td>
+
+                            <a
+                                href="/warehouse/order/{{ $order->id }}/edit-status"
+                                class="btn btn-primary btn-sm"
+                            >
+                                Change
+                            </a>
+
+                        </td>
+
+                    </tr>
 
                     @endforeach
 
