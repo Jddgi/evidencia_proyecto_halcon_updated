@@ -20,24 +20,45 @@
 
 </head>
 
-<body style="background:#f4f7f6;">
+<body style="background:#f4f7f6; min-height:100vh; display:flex; flex-direction:column;">
 
-<div id="app">
+<div id="app" style="flex:1;">
 
     <nav
-        class="navbar navbar-expand-md navbar-dark shadow-sm"
-        style="background: linear-gradient(90deg, #13352a, #1f5543);"
+        class="navbar navbar-expand-md shadow"
+        style="
+            background: linear-gradient(90deg,#13352a,#1f5543);
+            padding-top:15px;
+            padding-bottom:15px;
+        "
     >
 
-        <div class="container align-items-center">
+        <div class="container">
 
-            <a class="navbar-brand text-black" href="{{ url('/home') }}" style="padding:0;">
+            <a
+                href="{{ url('/home') }}"
+                style="
+                    text-decoration:none;
+                "
+            >
 
-                <div style="font-size:28px;font-weight:bold;line-height:1;">
+                <div
+                    style="
+                        font-size:34px;
+                        font-weight:900;
+                        color:black;
+                        line-height:1;
+                    "
+                >
                     HALCON
                 </div>
 
-                <div style="font-size:12px; line-height:1;">
+                <div
+                    style="
+                        font-size:14px;
+                        color:black;
+                    "
+                >
                     Logistics Management System
                 </div>
 
@@ -72,8 +93,13 @@
                             <li class="nav-item">
 
                                 <a
-                                    class="nav-link text-black"
                                     href="{{ route('login') }}"
+                                    style="
+                                        color:black;
+                                        text-decoration:none;
+                                        font-size:18px;
+                                        font-weight:bold;
+                                    "
                                 >
                                     Login
                                 </a>
@@ -88,13 +114,18 @@
 
                             <a
                                 id="navbarDropdown"
-                                class="nav-link dropdown-toggle text-black fw-bold"
                                 href="#"
                                 role="button"
                                 data-bs-toggle="dropdown"
                                 aria-haspopup="true"
                                 aria-expanded="false"
                                 v-pre
+                                style="
+                                    color:white;
+                                    text-decoration:none;
+                                    font-size:18px;
+                                    font-weight:bold;
+                                "
                             >
 
                                 {{ Auth::user()->name }}
@@ -145,6 +176,20 @@
     </main>
 
 </div>
+
+<footer
+    style="
+        background:#13352a;
+        color:white;
+        text-align:center;
+        padding:12px;
+        font-size:14px;
+    "
+>
+
+    Diseño de Aplicaciones Web | Juan de Dios Guzman Isaias
+
+</footer>
 
 </body>
 

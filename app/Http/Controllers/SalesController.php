@@ -15,48 +15,62 @@ class SalesController extends Controller
     }
 
     public function storeOrder(Request $request)
-{
-    $lastOrder = Order::latest()->first();
+    {
+        $lastOrder = Order::withTrashed()
+            ->orderBy('id', 'desc')
+            ->first();
 
-    if ($lastOrder && preg_match('/INV(\d+)/', $lastOrder->invoice, $matches)) {
+        if (
+            $lastOrder &&
+            preg_match('/INV(\d+)/', $lastOrder->invoice, $matches)
+        ) {
 
-        $nextNumber = intval($matches[1]) + 1;
+            $nextNumber = intval($matches[1]) + 1;
 
-    } else {
+        } else {
 
-        $nextNumber = 1;
+            $nextNumber = 1;
 
+        }
+
+        $invoice = 'INV' . str_pad(
+            $nextNumber,
+            3,
+            '0',
+            STR_PAD_LEFT
+        );
+
+        Order::create([
+
+            'user_id' => Auth::id(),
+
+            'invoice' => $invoice,
+
+            'customer_name' => $request->customer_name,
+
+            'customer_number' => $request->customer_number,
+
+            'fiscal_information' => $request->fiscal_information,
+
+            'order_date' => Carbon::now(),
+
+            'delivery_address' => $request->delivery_address,
+
+            'notes' => $request->notes,
+
+            'total' => $request->total,
+
+            'status' => 'Ordered'
+
+        ]);
+
+        return redirect('/sales/manage-orders')
+            ->with(
+                'success',
+                'Order created successfully.'
+            );
     }
 
-    $invoice = 'INV' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
-
-    Order::create([
-
-        'user_id' => Auth::id(),
-
-        'invoice' => $invoice,
-
-        'customer_name' => $request->customer_name,
-
-        'customer_number' => $request->customer_number,
-
-        'fiscal_information' => $request->fiscal_information,
-
-        'order_date' => Carbon::now(),
-
-        'delivery_address' => $request->delivery_address,
-
-        'notes' => $request->notes,
-
-        'total' => $request->total,
-
-        'status' => 'Ordered'
-
-    ]);
-
-    return redirect('/sales/manage-orders')
-        ->with('success', 'Order created successfully.');
-}
     public function manageOrders(Request $request)
     {
         $query = Order::query();
@@ -100,86 +114,87 @@ class SalesController extends Controller
 
     public function showOrder($id)
     {
-    $order = Order::withTrashed()->findOrFail($id);
+        $order = Order::withTrashed()->findOrFail($id);
 
-    return view(
-        'sales-order-details',
-        compact('order')
-    );
+        return view(
+            'sales-order-details',
+            compact('order')
+        );
     }
 
     public function editOrder($id)
     {
         $order = Order::withTrashed()->findOrFail($id);
 
-    return view(
-        'sales-edit-order',
-        compact('order')
-    );
+        return view(
+            'sales-edit-order',
+            compact('order')
+        );
     }
 
     public function deleteOrder($id)
-{
-    $order = Order::findOrFail($id);
+    {
+        $order = Order::findOrFail($id);
 
-    $order->delete();
+        $order->delete();
 
-    return redirect('/sales/manage-orders')
-        ->with('success', 'Order deleted successfully.');
-}
-
-public function deletedOrders(Request $request)
-{
-    $query = Order::onlyTrashed();
-
-    if ($request->filled('invoice')) {
-
-        $query->where(
-            'invoice',
-            'like',
-            '%' . $request->invoice . '%'
-        );
-
+        return redirect('/sales/manage-orders')
+            ->with('success', 'Order deleted successfully.');
     }
 
-    if ($request->filled('customer_number')) {
+    public function deletedOrders(Request $request)
+    {
+        $query = Order::onlyTrashed();
 
-        $query->where(
-            'customer_number',
-            'like',
-            '%' . $request->customer_number . '%'
+        if ($request->filled('invoice')) {
+
+            $query->where(
+                'invoice',
+                'like',
+                '%' . $request->invoice . '%'
+            );
+
+        }
+
+        if ($request->filled('customer_number')) {
+
+            $query->where(
+                'customer_number',
+                'like',
+                '%' . $request->customer_number . '%'
+            );
+
+        }
+
+        $orders = $query->latest()->get();
+
+        return view(
+            'sales-deleted-orders',
+            compact('orders')
         );
-
     }
 
-    $orders = $query->latest()->get();
+    public function restoreOrder($id)
+    {
+        $order = Order::onlyTrashed()->findOrFail($id);
 
-    return view(
-        'sales-deleted-orders',
-        compact('orders')
-    );
-}
+        $order->restore();
 
-public function restoreOrder($id)
-{
-    $order = Order::onlyTrashed()->findOrFail($id);
+        return redirect('/sales/deleted-orders')
+            ->with('success', 'Order restored successfully.');
+    }
 
-    $order->restore();
+    public function updateOrder(Request $request, $id)
+    {
+        $order = Order::withTrashed()->findOrFail($id);
 
-    return redirect('/sales/deleted-orders')
-        ->with('success', 'Order restored successfully.');
-}
-   public function updateOrder(Request $request, $id)
-{
-    $order = Order::withTrashed()->findOrFail($id);
+        $order->update([
 
-    $order->update([
+            'notes' => $request->notes
 
-        'notes' => $request->notes
+        ]);
 
-    ]);
-
-    return redirect('/sales/manage-orders')
-        ->with('success', 'Order updated successfully.');
-}
+        return redirect('/sales/manage-orders')
+            ->with('success', 'Order updated successfully.');
+    }
 }
